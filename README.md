@@ -1,8 +1,10 @@
 # Spotify Cull
 
-One tap on the song that's playing:
+Hear a song you don't want? Run the shortcut. It works on whatever song is playing right now, on any device. No need to open Spotify.
 
-- Adds it to a "to delete" playlist
+It:
+
+- Adds the song to a "to delete" playlist
 - Unlikes it
 - Skips it
 
@@ -42,11 +44,12 @@ That's your **Playlist ID**.
 
 ## 4. Run it once
 
-1. Run **Spotify Cull**.
-2. Tap **Agree** in Spotify.
-3. The next page won't load. That's normal.
-4. Copy that page's address.
-5. Go back and paste it.
+1. Run **Spotify Cull**. A setup message pops up. Tap **OK**.
+2. A Spotify page opens in your browser. Log in if asked.
+3. Tap **Agree**.
+4. The next page won't load. That's normal.
+5. Copy that page's address from the address bar.
+6. Go back to Shortcuts. Paste it. Tap **Done**.
 
 Done. You never do this again.
 
@@ -56,8 +59,10 @@ Done. You never do this again.
 
 Play a song. Run **Spotify Cull**.
 
-**One-tap tip (iPhone):**
-Settings → Accessibility → Touch → **Back Tap** → Double Tap → **Spotify Cull**
+**Make it one press (iPhone):**
+
+- **Action Button** (iPhone 15 Pro and newer): Settings → Action Button → swipe to **Shortcut** → pick **Spotify Cull**
+- **Back Tap** (any iPhone): Settings → Accessibility → Touch → Back Tap → Double Tap → **Spotify Cull**
 
 ---
 
