@@ -1,84 +1,54 @@
 # Spotify Cull
 
-One tap removes the song that's playing:
+One tap on the song that's playing:
 
-- Adds it to your "to delete" playlist
+- Adds it to a "to delete" playlist
 - Unlikes it
-- Skips to the next song
+- Skips it
 
-Works on iPhone and Mac. You need **Spotify Premium**.
-
-Setup takes about 10 minutes. You only do it once.
+Works on iPhone and Mac. Needs **Spotify Premium**.
 
 ---
 
-## 1. Make a "to delete" playlist
+## 1. Make a playlist
 
-1. In Spotify, create a playlist. Name it anything, like `to_delete`.
+1. In Spotify, make a playlist called `to_delete`.
 2. Tap **Share → Copy link**.
-3. The link looks like `open.spotify.com/playlist/ABC123?si=...`
-4. Save the part after `playlist/` and before `?`. That's your **Playlist ID**.
+3. Keep the part after `playlist/` and before `?`.
+
+That's your **Playlist ID**.
 
 ---
 
 ## 2. Make a Spotify app
 
-1. Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) and log in.
+1. Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard).
 2. Click **Create app**.
-3. Fill in:
-   - **Name:** anything
-   - **Description:** anything
-   - **Redirect URI:** `http://127.0.0.1:8888/callback` and then click **Add**
-   - Check **Web API**
-4. Click **Save**.
-5. Copy your **Client ID**.
-6. Click **View client secret**. Copy your **Client Secret**.
-
-Keep the secret private.
+3. Name and description: anything.
+4. Redirect URI: `http://127.0.0.1:8888/callback` → click **Add**.
+5. Check **Web API**. Click **Save**.
+6. Copy the **Client ID**.
+7. Click **View client secret**. Copy the **Client Secret**.
 
 ---
 
-## 3. Get your token
+## 3. Add the shortcut
 
-Do this on a Mac.
-
-**Step A.** Paste this link in your browser. Replace `YOUR_CLIENT_ID` first.
-
-```
-https://accounts.spotify.com/authorize?client_id=YOUR_CLIENT_ID&response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1%3A8888%2Fcallback&scope=user-read-currently-playing%20user-library-modify%20playlist-modify-private%20playlist-modify-public%20user-modify-playback-state
-```
-
-**Step B.** Click **Agree**.
-
-**Step C.** The page won't load. That's normal. Click the address bar. Copy everything after `code=`.
-
-**Step D.** Open **Terminal**. Paste this. Replace the three parts in CAPS. Press Enter.
-
-```
-curl -X POST https://accounts.spotify.com/api/token \
-  -u "CLIENT_ID:CLIENT_SECRET" \
-  -d grant_type=authorization_code \
-  -d code=CODE \
-  -d redirect_uri=http://127.0.0.1:8888/callback
-```
-
-Do this within 10 minutes. The code expires.
-
-**Step E.** Copy the text after `"refresh_token":"`. Stop at the next `"`. That's your **Refresh Token**.
+1. Open **[Spotify Cull.shortcut](Spotify%20Cull.shortcut)**.
+2. Paste your Client ID, Client Secret, and Playlist ID.
+3. Tap **Add Shortcut**.
 
 ---
 
-## 4. Add the shortcut
+## 4. Run it once
 
-1. Download **[Spotify Cull.shortcut](Spotify%20Cull.shortcut)** and open it.
-2. Paste in your:
-   - Client ID
-   - Client Secret
-   - Refresh Token
-   - Playlist ID
-3. Click **Add Shortcut**.
+1. Run **Spotify Cull**.
+2. Tap **Agree** in Spotify.
+3. The next page won't load. That's normal.
+4. Copy that page's address.
+5. Go back and paste it.
 
-It syncs to your iPhone through iCloud.
+Done. You never do this again.
 
 ---
 
@@ -86,17 +56,16 @@ It syncs to your iPhone through iCloud.
 
 Play a song. Run **Spotify Cull**.
 
-**Tip:** Make it one tap on iPhone.
-Settings → Accessibility → Touch → **Back Tap** → Double Tap → **Spotify Cull**.
-Now double-tap the back of your phone.
+**One-tap tip (iPhone):**
+Settings → Accessibility → Touch → **Back Tap** → Double Tap → **Spotify Cull**
 
 ---
 
-## Problems?
+## Stopped working?
 
-| Problem | Fix |
-|---|---|
-| Error when nothing is playing | Play a song first |
-| `invalid_client` | Client ID or Secret is wrong |
-| `invalid_grant` | Code expired. Redo step 3 |
-| Stops working after ~6 months | Token expired. Redo step 3, then re-add the shortcut |
+Every ~6 months, redo step 4:
+
+1. Open the **Files** app.
+2. Go to **iCloud Drive → Shortcuts**.
+3. Delete `spotify-cull-token.txt`.
+4. Run the shortcut.
