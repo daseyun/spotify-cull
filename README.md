@@ -1,6 +1,6 @@
 # Spotify Cull
 
-Hear a song you don't want? Run the shortcut. It works on whatever song is playing right now, on any device. No need to open Spotify.
+Works on whatever song is playing right now, on any device. No need to open Spotify.
 
 It:
 
@@ -16,9 +16,7 @@ Works on iPhone and Mac. Needs **Spotify Premium**.
 
 1. In Spotify, make a playlist called `to_delete`.
 2. Tap **Share → Copy link**.
-3. Keep the part after `playlist/` and before `?`.
-
-That's your **Playlist ID**.
+3. Keep the part after `playlist/` and before `?`. This is your **Playlist ID**.
 
 ---
 
@@ -47,11 +45,8 @@ That's your **Playlist ID**.
 1. Run **Spotify Cull**. A setup message pops up. Tap **OK**.
 2. A Spotify page opens in your browser. Log in if asked.
 3. Tap **Agree**.
-4. The next page won't load. That's normal.
-5. Copy that page's address from the address bar.
-6. Go back to Shortcuts. Paste it. Tap **Done**.
-
-Done. You never do this again.
+4. The next page won't load. Copy its address from the address bar.
+5. Go back to Shortcuts. Paste it. Tap **Done**.
 
 ---
 
